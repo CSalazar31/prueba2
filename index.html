@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3er Curso de Trading - Laura Posada | El Salvador</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #d4af37 0%, #f4d03f 100%);
+            padding: 1rem;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(212, 175, 55, 0.3);
+        }
+
+        .header h1 {
+            color: #1a1a1a;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .hero {
+            padding: 4rem 2rem;
+            text-align: center;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><path d="M0,300 Q300,100 600,300 T1200,300 L1200,600 L0,600 Z" fill="%23d4af37" opacity="0.1"/></svg>') no-repeat center;
+            background-size: cover;
+        }
+
+        .hero h2 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: #f4d03f;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+        }
+
+        .hero .subtitle {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            color: #d4af37;
+        }
+
+        .pillars {
+            background: rgba(212, 175, 55, 0.1);
+            padding: 1rem;
+            border-radius: 15px;
+            display: inline-block;
+            margin-bottom: 2rem;
+        }
+
+        .pillars p {
+            font-size: 1.1rem;
+            color: #f4d03f;
+            font-weight: 600;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        .course-info {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 3rem;
+            margin-bottom: 3rem;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(212, 175, 55, 0.3);
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .info-card {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.2), rgba(244, 208, 63, 0.1));
+            padding: 2rem;
+            border-radius: 15px;
+            border-left: 4px solid #d4af37;
+        }
+
+        .info-card h3 {
+            color: #f4d03f;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .info-card ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .info-card li {
+            margin-bottom: 0.8rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .info-card li:before {
+            content: "💡";
+            position: absolute;
+            left: 0;
+        }
+
+        .mher-section {
+            background: linear-gradient(135deg, #d4af37 0%, #f4d03f 100%);
+            color: #1a1a1a;
+            padding: 3rem;
+            border-radius: 20px;
+            margin-bottom: 3rem;
+            text-align: center;
+        }
+
+        .mher-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .mher-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .mher-item {
+            background: rgba(26, 26, 26, 0.3);
+            padding: 2rem;
+            border-radius: 15px;
+        }
+
+        .mher-item h3 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .details {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 2rem;
+            border-radius: 15px;
+            margin-bottom: 3rem;
+        }
+
+        .details h3 {
+            color: #f4d03f;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .detail-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+        }
+
+        .detail-item span {
+            font-size: 2rem;
+            margin-right: 1rem;
+        }
+
+        .cta-section {
+            text-align: center;
+            padding: 3rem 2rem;
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.2), rgba(244, 208, 63, 0.1));
+            border-radius: 20px;
+        }
+
+        .cta-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: #f4d03f;
+        }
+
+        .cta-section p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1.2rem 3rem;
+            font-size: 1.3rem;
+            font-weight: 700;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            margin: 1rem;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #d4af37, #f4d03f);
+            color: #1a1a1a;
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(212, 175, 55, 0.6);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #f4d03f;
+            border: 2px solid #f4d03f;
+        }
+
+        .btn-secondary:hover {
+            background: #f4d03f;
+            color: #1a1a1a;
+        }
+
+        .whatsapp-float {
+            position: fixed;
+            width: 60px;
+            height: 60px;
+            bottom: 30px;
+            right: 30px;
+            background-color: #25d366;
+            color: #fff;
+            border-radius: 50px;
+            text-align: center;
+            font-size: 35px;
+            box-shadow: 2px 2px 15px rgba(0,0,0,0.4);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            box-shadow: 2px 2px 25px rgba(37, 211, 102, 0.6);
+        }
+
+        footer {
+            background: #1a1a1a;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+        }
+
+        footer p {
+            color: #d4af37;
+        }
+
+        @media (max-width: 768px) {
+            .hero h2 {
+                font-size: 2rem;
+            }
+            
+            .hero .subtitle {
+                font-size: 1.1rem;
+            }
+
+            .mher-section h2 {
+                font-size: 1.8rem;
+            }
+
+            .cta-section h2 {
+                font-size: 1.8rem;
+            }
+
+            .btn {
+                padding: 1rem 2rem;
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🎓 LAURA POSADA - TRADING EN EL SALVADOR</h1>
+    </div>
+
+    <div class="hero">
+        <div class="pillars">
+            <p>MENTALIDAD | EDUCACIÓN | HABILIDAD | RESULTADOS</p>
+        </div>
+        <h2>3er Curso Intensivo de Trading</h2>
+        <p class="subtitle">📍 Presencial en El Salvador</p>
+    </div>
+
+    <div class="container">
+        <div class="mher-section">
+            <h2>Nuestro Concepto MHER</h2>
+            <p style="font-size: 1.2rem; margin-bottom: 2rem;">Una vivencia transformadora basada en nuestro concepto MHER</p>
+            <div class="mher-grid">
+                <div class="mher-item">
+                    <h3>🧠</h3>
+                    <h4>Mentalidad</h4>
+                    <p>Prepara tu mente para tomar decisiones acertadas</p>
+                </div>
+                <div class="mher-item">
+                    <h3>📚</h3>
+                    <h4>Educación</h4>
+                    <p>Aprende desde lo básico con un enfoque claro y práctico</p>
+                </div>
+                <div class="mher-item">
+                    <h3>📊</h3>
+                    <h4>Habilidad</h4>
+                    <p>Construye la estrategia que te permitirá operar con seguridad</p>
+                </div>
+                <div class="mher-item">
+                    <h3>💰</h3>
+                    <h4>Resultados</h4>
+                    <p>Implementa lo aprendido y da pasos concretos hacia tu independencia financiera</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="course-info">
+            <h2 style="color: #f4d03f; text-align: center; margin-bottom: 2rem; font-size: 2.5rem;">📋 Contenido del Curso</h2>
+            <div class="info-grid">
+                <div class="info-card">
+                    <h3>📖 Introducción</h3>
+                    <ul>
+                        <li>Conceptos básicos y herramientas</li>
+                        <li>Introducción al vivo de análisis de mercados</li>
+                    </ul>
+                </div>
+                <div class="info-card">
+                    <h3>❓ Preguntas y Respuestas</h3>
+                    <ul>
+                        <li>Sesión con expertos</li>
+                        <li>Aprende cómo puedes comenzar tu camino en el trading</li>
+                        <li>Apoyo de Laura en vivo</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="details">
+            <h3>📅 Detalles del Evento</h3>
+            <div class="detail-item">
+                <span>📆</span>
+                <strong>Fecha:</strong>&nbsp;Sábado 17 de Mayo, 2025
+            </div>
+            <div class="detail-item">
+                <span>🕐</span>
+                <strong>Hora:</strong>&nbsp;9:00 AM
+            </div>
+            <div class="detail-item">
+                <span>📍</span>
+                <strong>Lugar:</strong>&nbsp;Mind Work, El Salvador
+            </div>
+            <div class="detail-item">
+                <span>🎯</span>
+                <strong>Modalidad:</strong>&nbsp;Presencial
+            </div>
+            <div class="detail-item">
+                <span>⚠️</span>
+                <strong>Cupos:</strong>&nbsp;LIMITADOS - ¡Reserva YA!
+            </div>
+        </div>
+
+        <div class="cta-section">
+            <h2>👥 ¡Cupos Limitados!</h2>
+            <p>¿Listo para invertir en ti y en tu futuro?</p>
+            <p style="font-size: 1.5rem; font-weight: 700; color: #f4d03f;">¡Te esperamos este Sábado 17 de Mayo!</p>
+            <a href="#" class="btn btn-primary" onclick="alert('Aquí irá tu link de pago de N1CO'); return false;">💳 INSCRÍBETE AHORA</a>
+            <a href="https://wa.me/50378419459" class="btn btn-secondary" target="_blank">💬 Consultar por WhatsApp</a>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2025 Laura Posada - Trading Course | El Salvador</p>
+        <p style="margin-top: 1rem; font-size: 0.9rem;">Invierte en tu educación financiera 📈</p>
+    </footer>
+
+    <a href="https://wa.me/50378419459" class="whatsapp-float" target="_blank" title="Contactar por WhatsApp">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="35" height="35" fill="white">
+            <path d="M16 0c-8.837 0-16 7.163-16 16 0 2.825 0.737 5.607 2.137 8.048l-2.137 7.952 8.203-2.113c2.366 1.261 5.034 1.913 7.797 1.913 8.837 0 16-7.163 16-16s-7.163-16-16-16zM16 29.304c-2.488 0-4.928-0.682-7.057-1.973l-0.507-0.296-5.203 1.342 1.379-5.127-0.321-0.527c-1.398-2.281-2.138-4.908-2.138-7.598 0-7.72 6.28-14 14-14s14 6.28 14 14-6.28 14-14 14zM23.207 19.93c-0.386-0.193-2.283-1.127-2.637-1.255s-0.611-0.193-0.868 0.193c-0.257 0.386-0.997 1.255-1.222 1.512s-0.451 0.289-0.837 0.096c-0.386-0.193-1.628-0.6-3.1-1.913-1.147-1.022-1.922-2.283-2.147-2.669s-0.024-0.594 0.169-0.786c0.174-0.173 0.386-0.451 0.579-0.676s0.257-0.386 0.386-0.643c0.129-0.257 0.064-0.482-0.032-0.676s-0.868-2.091-1.189-2.862c-0.313-0.75-0.631-0.648-0.868-0.661-0.225-0.012-0.482-0.015-0.739-0.015s-0.676 0.096-1.030 0.482c-0.354 0.386-1.351 1.32-1.351 3.219s1.383 3.733 1.575 3.99c0.193 0.257 2.718 4.15 6.583 5.818 0.92 0.397 1.638 0.634 2.197 0.811 0.924 0.293 1.765 0.252 2.43 0.153 0.741-0.111 2.283-0.933 2.605-1.834s0.321-1.673 0.225-1.834c-0.096-0.161-0.354-0.257-0.739-0.451z"></path>
+        </svg>
+    </a>
+</body>
+</html>
